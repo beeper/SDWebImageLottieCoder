@@ -144,6 +144,9 @@ static NSString *SDCalculateMD5(NSString *input) {
         resourcePath = [resourcePath stringByAppendingString:@"/"];
     }
     NSString *jsonString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!jsonString) {
+        return nil;
+    }
     const char *jsonDataBuffer = [jsonString cStringUsingEncoding:NSUTF8StringEncoding];
     const char *resourcePathBuffer = [resourcePath cStringUsingEncoding:NSUTF8StringEncoding];
     Lottie_Animation *animation = lottie_animation_from_data(jsonDataBuffer, "", resourcePathBuffer);
@@ -236,6 +239,9 @@ static NSString *SDCalculateMD5(NSString *input) {
             resourcePath = [resourcePath stringByAppendingString:@"/"];
         }
         NSString *jsonString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        if (!jsonString) {
+            return nil;
+        }
         const char *jsonDataBuffer = [jsonString cStringUsingEncoding:NSUTF8StringEncoding];
         const char *resourcePathBuffer = [resourcePath cStringUsingEncoding:NSUTF8StringEncoding];
         // rlottie C API use cache by default, so we must calculate cache key
@@ -352,7 +358,7 @@ static NSString *SDCalculateMD5(NSString *input) {
 
 #pragma mark - Helper
 + (BOOL)isJSONFormatForData:(NSData *)data {
-    if (!data) {
+    if (data.length < 2) {
         return NO;
     }
     uint16_t magic2;
