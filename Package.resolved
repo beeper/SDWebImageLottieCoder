@@ -3,10 +3,9 @@
     {
       "identity" : "librlottie-xcode",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/TextsHQ/librlottie-Xcode.git",
+      "location" : "https://github.com/beeper/librlottie-Xcode.git",
       "state" : {
-        "branch" : "master",
-        "revision" : "0b460520e87552bc0441db803f22aa759d073669"
+        "revision" : "383ab6613a228c7e2106a97b8e272e0c3fb55202"
       }
     },
     {
