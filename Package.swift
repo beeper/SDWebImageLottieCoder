@@ -18,7 +18,7 @@ let package = Package(
         // Dependencies declare other packages that this package depends on.
         // .package(url: /* package url */, from: "1.0.0"),
        .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.17.0"),
-       .package(url: "https://github.com/beeper/librlottie-Xcode.git", .revision("ff26d617287483f3b9cacece3393529b19486a91"))
+       .package(url: "https://github.com/beeper/librlottie-Xcode.git", .revision("360e0968033f8a797843479043a15cc2bb81b317"))
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
